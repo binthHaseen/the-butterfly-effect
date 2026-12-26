@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore chaos theory through interactive double pendulum experiments.">
+  <title>The Butterfly Effect | An Interactive Journey Into Chaos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- READING PROGRESS -->
+<div
+  class="reading-progress"
+  role="progressbar"
+  aria-label="Reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  id="readingProgress">
+  <div id="readingProgressFill"></div>
+</div>
+
+<!-- FLOATING CHAPTER NAVIGATION -->
+<nav class="chapter-nav" aria-label="Chapter navigation">
+
+  <a href="#chapter1" data-chapter="chapter1" title="Almost Identical">
+    <span>01</span>
+  </a>
+
+  <a href="#chapter2" data-chapter="chapter2" title="Predict the Future">
+    <span>02</span>
+  </a>
+
+  <a href="#chapter3" data-chapter="chapter3" title="The Point of No Return">
+    <span>03</span>
+  </a>
+
+  <a href="#chapter4" data-chapter="chapter4" title="Measuring the Unpredictable">
+    <span>04</span>
+  </a>
+
+  <a href="#chapter5" data-chapter="chapter5" title="Chaos Isn't Random">
+    <span>05</span>
+  </a>
+
+  <a href="#chapter6" data-chapter="chapter6" title="Create Your Own Chaos">
+    <span>06</span>
+  </a>
+
+</nav>
+  <header class="hero">
+    <div class="eyebrow">AN INTERACTIVE JOURNEY INTO CHAOS</div>
+    <div class="butterfly" aria-hidden="true"></div>
+    <h1>THE <span>BUTTERFLY</span> EFFECT</h1>
+    <p class="hero-subtitle">
+      What if the smallest difference could change everything?
+    </p>
+    <a class="start-link" href="#chapter1">Begin exploring ↓</a>
+  </header>
+
+  <main>
+    <section class="story-intro">
+      <p>Imagine two universes.</p>
+      <p>They follow the same laws of physics.</p>
+      <p>They begin at almost exactly the same moment, in almost exactly the same way.</p>
+      <h2>But one tiny detail is different.</h2>
+      <p>Would their futures still be the same?</p>
+      <p class="accent">Let's find out.</p>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="chapter1" class="chapter">
+      <div class="chapter-number">CHAPTER 01 / ALMOST IDENTICAL</div>
+      <h2>One tiny difference.</h2>
+      <p class="chapter-subtitle">
+        These two double pendulums follow the same equations.
+        Only their starting angles differ.
+      </p>
+
+      <div class="experiment">
+        <div class="canvas-container">
+          <canvas id="chaosCanvas" width="900" height="560"
+            aria-label="Two double pendulums following nearly identical initial conditions">
+          </canvas>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot purple"></i> Universe A</span>
+          <span><i class="dot cyan"></i> Universe B</span>
+        </div>
+
+        <div class="control-grid">
+          <div class="control">
+            <label for="difference">
+              Initial angle difference
+              <output id="differenceOutput">0.10°</output>
+            </label>
+            <input type="range" id="difference"
+              min="0" max="5" step="0.01" value="0.10">
+          </div>
+
+          <div class="control">
+            <label for="speed">
+              Simulation speed
+              <output id="speedOutput">1.00×</output>
+            </label>
+            <input type="range" id="speed"
+              min="0.25" max="3" step="0.25" value="1">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="playChaos" class="primary">▶</button>
+          <button id="resetChaos">↺</button>
+          <button id="toggleTrails">Hide trails</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="chaosTime">0.0 s</strong>
+            <span>Simulated time</span>
+          </div>
+          <div class="stat">
+            <strong id="chaosDistance">0.000 m</strong>
+            <span>Distance between final bobs</span>
+          </div>
+          <div class="stat">
+            <strong id="chaosStatus">Ready</strong>
+            <span>Status</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-text">
+        <h3>Wait. What just happened?</h3>
+        <p>
+          At first, the pendulums may move almost together.
+          But their paths can eventually become dramatically different.
+        </p>
+        <p>
+          This is called <strong>sensitive dependence on initial conditions</strong>.
+          It's one of the defining features of chaos.
+        </p>
+        <p class="challenge">
+          Try setting the difference to 0.00°, then 0.10°, then 1.00°.
+          What changes?
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="chapter2" class="chapter">
+      <div class="chapter-number">CHAPTER 02 / PREDICT THE FUTURE</div>
+      <h2>Can you see tomorrow?</h2>
+      <p class="chapter-subtitle">
+        You know the rules. You know where the pendulum starts.
+        Can you predict where it will end up?
+      </p>
+
+      <div class="experiment">
+        <div class="instructions">
+          <strong>Your mission:</strong>
+          Click inside the dashed circle to predict where the final bob
+          will be after <span id="predictionTimeLabel">8</span> seconds.
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="predictionCanvas" width="900" height="600"
+            aria-label="Click to predict the future position of a double pendulum">
+          </canvas>
+        </div>
+
+        <div class="control">
+          <label for="predictionDuration">
+            How far into the future?
+            <output id="durationOutput">8 seconds</output>
+          </label>
+          <input type="range" id="predictionDuration"
+            min="3" max="15" step="1" value="8">
+        </div>
+
+        <div class="button-row">
+          <button id="revealFuture" class="primary">Reveal the future</button>
+          <button id="resetPrediction">↺</button>
+        </div>
+
+        <div id="predictionResult" class="result" aria-live="polite">
+          Click the canvas to place your prediction.
+        </div>
+      </div>
+
+      <div class="story-text">
+        <h3>The future follows rules.</h3>
+        <p>But following rules doesn't always make something easy to predict.</p>
+        <p>
+          A chaotic system can be deterministic, meaning its future follows
+          from its current state, while still being extremely sensitive
+          to tiny uncertainties.
+        </p>
+        <p class="challenge">
+          Try predicting 3 seconds ahead. Then try 15 seconds.
+          Which feels more difficult?
+        </p>
+        <p>
+          This game tests your intuition. The next experiments will help
+          reveal why measurement uncertainty matters in chaotic systems.
+        </p>
+      </div>
+    </section>
+    <!-- CHAPTER 3: THE POINT OF NO RETURN -->
+<section id="chapter3" class="chapter">
+
+  <div class="chapter-number">
+    CHAPTER 03 / THE POINT OF NO RETURN
+  </div>
+
+  <h2>How small is too small?</h2>
+
+  <p class="chapter-subtitle">
+    A difference of one degree is easy to imagine.
+    But what about one-millionth of a degree?
+  </p>
+
+  <div class="story-text">
+    <p>
+      Imagine two identical universes.
+      In one of them, a pendulum begins at a slightly
+      different angle.
+    </p>
+
+    <p>
+      The difference is so small that you couldn't
+      notice it with your eyes.
+    </p>
+
+    <p>
+      <strong>
+        Could their futures still become completely different?
+      </strong>
+    </p>
+  </div>
+
+  <div class="experiment">
+
+    <div class="instructions">
+      <strong>Your experiment:</strong>
+      Choose a starting difference, then watch
+      how the two systems separate.
+    </div>
+
+    <div class="canvas-container">
+      <canvas
+        id="divergenceCanvas"
+        width="900"
+        height="520"
+        aria-label="Two nearly identical double pendulums">
+      </canvas>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot purple"></i> Universe A</span>
+      <span><i class="dot cyan"></i> Universe B</span>
+    </div>
+
+    <div class="control">
+      <label for="tinyDifference">
+        Starting difference
+        <output id="tinyDifferenceOutput">0.001°</output>
+      </label>
+
+      <input
+        type="range"
+        id="tinyDifference"
+        min="-6"
+        max="0"
+        step="1"
+        value="-3">
+
+      <small>
+        Move the slider to explore differences
+        from 1° down to 0.000001°.
+      </small>
+    </div>
+
+    <div class="button-row">
+      <button id="startDivergence" class="primary">
+        ▶ Start experiment
+      </button>
+
+      <button id="resetDivergence">
+        ↺ Reset
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="divergenceTime">0.0 s</strong>
+        <span>Simulated time</span>
+      </div>
+
+      <div class="stat">
+        <strong id="divergenceDistance">0.000000 m</strong>
+        <span>Current separation</span>
+      </div>
+
+      <div class="stat">
+        <strong id="divergenceStatus">Waiting</strong>
+        <span>Experiment status</span>
+      </div>
+    </div>
+
+    <div class="graph-section">
+      <h3>Watch the difference grow</h3>
+
+      <p>
+        This graph measures the distance between
+        the two final pendulum bobs over time.
+      </p>
+
+      <div class="canvas-container">
+        <canvas
+          id="divergenceGraph"
+          width="900"
+          height="300"
+          aria-label="Graph of pendulum separation over time">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="story-text">
+    <h3>The surprising discovery</h3>
+
+    <p>
+      Even incredibly small differences can eventually
+      lead to noticeably different trajectories.
+    </p>
+
+    <p>
+      The smaller the initial difference,
+      the longer the trajectories may remain similar.
+    </p>
+
+    <p>
+      But this doesn't mean that the separation
+      increases smoothly or continuously.
+      Chaotic systems can separate and come close
+      together again.
+    </p>
+
+    <p class="challenge">
+    Try 1°, 0.001°, and 0.000001°.
+      Which pair takes the longest to become visibly different?
+    </p>
+  </div>
+
+</section>
+<!-- CHAPTER 4: MEASURING THE UNPREDICTABLE -->
+<section id="chapter4" class="chapter">
+
+  <div class="chapter-number">
+    CHAPTER 04 / MEASURING THE UNPREDICTABLE
+  </div>
+
+  <h2>How long can we trust a prediction?</h2>
+
+  <p class="chapter-subtitle">
+    Every measurement has some uncertainty.
+    What happens when that uncertainty grows?
+  </p>
+
+  <div class="story-text">
+    <p>
+      Imagine measuring the starting angle of a pendulum.
+      Your measurement says exactly 100°.
+    </p>
+
+    <p>
+      But what if the real angle was actually
+      100.001°?
+    </p>
+
+    <p>
+      That difference seems tiny.
+      Yet in a chaotic system, it can eventually
+      lead to a very different prediction.
+    </p>
+
+    <p>
+      <strong>
+        Let's discover how long our prediction stays reliable.
+      </strong>
+    </p>
+  </div>
+
+  <div class="experiment">
+
+    <div class="instructions">
+      <strong>Your mission:</strong>
+      Choose how precise your measurement is,
+      then discover when the two possible futures
+      become noticeably different.
+    </div>
+
+    <div class="control-grid">
+
+      <div class="control">
+        <label for="precisionSlider">
+          Measurement uncertainty
+          <output id="precisionOutput">0.001°</output>
+        </label>
+
+        <input
+          type="range"
+          id="precisionSlider"
+          min="-6"
+          max="0"
+          step="1"
+          value="-3">
+      </div>
+
+      <div class="control">
+        <label for="thresholdSlider">
+          Maximum acceptable error
+          <output id="thresholdOutput">0.50 m</output>
+        </label>
+
+        <input
+          type="range"
+          id="thresholdSlider"
+          min="0.1"
+          max="2"
+          step="0.1"
+          value="0.5">
+      </div>
+
+    </div>
+
+    <div class="button-row">
+      <button id="runPrecision" class="primary">
+        ▶ Test prediction
+      </button>
+
+      <button id="resetPrecision">
+        ↺
+      </button>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="precisionTime">0.0 s</strong>
+        <span>Simulated time</span>
+      </div>
+
+      <div class="stat">
+        <strong id="precisionError">0.000000 m</strong>
+        <span>Current prediction error</span>
+      </div>
+
+      <div class="stat">
+        <strong id="predictionHorizon">Not reached</strong>
+        <span>First time acceptable error is exceeded</span>
+      </div>
+
+    </div>
+
+    <div class="graph-section">
+
+      <h3>When does uncertainty become too large?</h3>
+
+      <p>
+        The purple line shows the distance between
+        two possible predictions.
+        The pink dashed line is your acceptable-error limit.
+      </p>
+
+      <div class="canvas-container">
+        <canvas
+          id="precisionGraph"
+          width="900"
+          height="340"
+          aria-label="Graph of prediction error over time">
+        </canvas>
+      </div>
+
+    </div>
+
+    <div id="precisionMessage" class="result" aria-live="polite">
+      Choose your settings and run the experiment.
+    </div>
+
+  </div>
+
+  <div class="story-text">
+    <h3>When does our prediction first become unreliable?</h3>
+
+    <p>
+      The prediction horizon is how far ahead
+      a forecast remains useful under a chosen
+      definition of acceptable error.
+    </p>
+
+    <p>
+      Here, we estimate it by finding the first time
+      the distance between two simulated final bobs
+      exceeds your chosen threshold.
+    </p>
+
+    <p>
+      This is a simplified illustration, not a universal
+      measure of predictability.
+      Different initial states can behave differently.
+    </p>
+
+    <p class="challenge">
+       Keep the acceptable error at 0.50 m.
+      Test uncertainties of 1°, 0.001°, and 0.000001°.
+      How does the first threshold-crossing time change?
+    </p>
+  </div>
+
+</section>
+<!-- =====================================
+     CHAPTER 5: CHAOS ISN'T RANDOM
+===================================== -->
+
+<section id="chapter5" class="chapter">
+
+  <div class="chapter-number">
+    CHAPTER 05 / CHAOS ISN'T RANDOM
+  </div>
+
+  <h2>Random? Think again.</h2>
+
+  <p class="chapter-subtitle">
+    What if I told you that something could look
+    completely unpredictable, yet follow one
+    incredibly simple mathematical rule?
+  </p>
+
+  <div class="story-text">
+
+    <p>
+      Imagine a machine.
+    </p>
+
+    <p>
+      You give it a number between 0 and 1.
+      It performs a calculation and gives you
+      another number.
+    </p>
+
+    <p>
+      Then it takes that new number and repeats
+      the calculation.
+    </p>
+
+    <p>
+      Again. And again. And again.
+    </p>
+
+    <h3>Here's the rule.</h3>
+
+    <div class="formula-box">
+  <span class="formula">
+    x<sub>n+1</sub> = r x<sub>n</sub>(1 − x<sub>n</sub>)
+  </span>
+</div>
+
+<div class="equation-explanation">
+
+  <h4>Let's decode this equation </h4>
+
+  <p>
+    Don't worry! It looks complicated, but
+    it's actually just one simple rule.
+  </p>
+
+  <div class="symbol-grid">
+
+    <div class="symbol-card">
+      <div class="symbol">x</div>
+      <h5>The current value</h5>
+      <p>
+        This is the number the machine is working with.
+        In our experiment, it stays between 0 and 1.
+      </p>
+    </div>
+
+    <div class="symbol-card">
+      <div class="symbol">n</div>
+      <h5>The step number</h5>
+      <p>
+        This tells us which step we're on.
+        For example, n = 1 means the first step.
+      </p>
+    </div>
+
+    <div class="symbol-card">
+      <div class="symbol">r</div>
+      <h5>The control parameter</h5>
+      <p>
+        This number controls how the system behaves.
+        You'll change it using the Chaos Dial below!
+      </p>
+    </div>
+
+  </div>
+
+  <div class="equation-example">
+    <h4>Let's try an example!</h4>
+
+    <p>
+      Suppose our starting value is
+      <strong>x = 0.2</strong>
+      and our chaos dial is set to
+      <strong>r = 3</strong>.
+    </p>
+
+    <p class="example-calculation">
+      Next value = 3 × 0.2 × (1 − 0.2)
+    </p>
+
+    <p class="example-answer">
+      Next value = 0.48
+    </p>
+
+    <p>
+      Now the machine uses <strong>0.48</strong>
+      as its new value and repeats the calculation!
+    </p>
+  </div>
+
+</div>
+
+    <p>
+      That's it. One rule.
+    </p>
+
+    <p>
+      But depending on the value of
+      <strong>r</strong>, something extraordinary happens.
+    </p>
+
+    <p class="challenge">
+    Can a completely deterministic mathematical
+      rule produce something that looks random?
+      Let's investigate.
+    </p>
+
+  </div>
+
+  <div class="experiment">
+
+    <div class="instructions">
+      <strong>Experiment 1:</strong>
+      Adjust the chaos dial and observe
+      how the system changes.
+    </div>
+
+    <div class="control-grid">
+
+      <div class="control">
+
+        <label for="chaosDial">
+          Chaos dial (r)
+          <output id="chaosDialOutput">3.90</output>
+        </label>
+
+        <input
+          type="range"
+          id="chaosDial"
+          min="1"
+          max="4"
+          step="0.01"
+          value="3.90">
+
+      </div>
+
+      <div class="control">
+
+        <label for="logisticStart">
+          Starting value
+          <output id="logisticStartOutput">0.200</output>
+        </label>
+
+        <input
+          type="range"
+          id="logisticStart"
+          min="0.01"
+          max="0.99"
+          step="0.001"
+          value="0.2">
+
+      </div>
+
+    </div>
+
+    <div class="graph-section">
+
+      <h3>One rule. Many possible patterns.</h3>
+
+      <p>
+        Each point represents the next result
+        of the same mathematical calculation.
+      </p>
+
+      <div class="canvas-container">
+
+        <canvas
+          id="logisticGraph"
+          width="900"
+          height="380"
+          aria-label="Graph showing iterations of the logistic map">
+        </canvas>
+
+      </div>
+
+    </div>
+
+    <div class="button-row">
+
+      <button id="runLogistic" class="primary">
+        ▶
+      </button>
+
+      <button id="resetLogistic">
+        ↺
+      </button>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="logisticStep">0</strong>
+        <span>Iterations</span>
+      </div>
+
+      <div class="stat">
+        <strong id="logisticValue">0.200</strong>
+        <span>Current value</span>
+      </div>
+
+      <div class="stat">
+        <strong id="logisticBehavior">Ready</strong>
+        <span>Behavior</span>
+      </div>
+
+    </div>
+
+    <div id="logisticMessage" class="result" aria-live="polite">
+      Press Run the machine to begin.
+    </div>
+
+  </div>
+
+  <div class="story-text">
+
+    <h3>Did you notice something?</h3>
+
+    <p>
+      Try setting the chaos dial to
+      <strong>2.50</strong>.
+    </p>
+
+    <p>
+      After a while, the system settles
+      toward a single value.
+    </p>
+
+    <p>
+      Now try <strong>3.20</strong>.
+    </p>
+
+    <p>
+      Instead of settling on one value,
+      the system begins alternating between two.
+    </p>
+
+    <p>
+      Finally, try <strong>4.00</strong>.
+    </p>
+
+    <p>
+      The values can jump around in a way
+      that looks almost random.
+    </p>
+
+    <p>
+      <strong>
+        But the mathematical rule never changed.
+      </strong>
+    </p>
+
+  </div>
+
+  <!-- SECOND EXPERIMENT -->
+
+  <div class="experiment">
+
+    <div class="instructions">
+      <strong>Experiment 2:</strong>
+      Two worlds. One tiny difference.
+    </div>
+
+    <h3>Can identical rules create different futures?</h3>
+
+    <p class="chapter-subtitle">
+      Both worlds use the same rule and the same
+      chaos setting. Their starting values differ
+      by just 0.000001.
+    </p>
+
+    <div class="graph-section">
+
+      <div class="canvas-container">
+
+        <canvas
+          id="logisticCompare"
+          width="900"
+          height="380"
+          aria-label="Comparison of two logistic map trajectories">
+        </canvas>
+
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <span><i class="dot purple"></i> World A</span>
+      <span><i class="dot cyan"></i> World B</span>
+    </div>
+
+    <div class="button-row">
+
+      <button id="compareLogistic" class="primary">
+        ▶ Compare futures
+      </button>
+
+      <button id="resetCompare">
+        ↺
+      </button>
+
+    </div>
+
+    <div id="compareMessage" class="result" aria-live="polite">
+      Press Compare futures to begin.
+    </div>
+
+  </div>
+
+  <!-- THIRD EXPERIMENT -->
+
+  <div class="experiment prediction-challenge">
+
+    <div class="instructions">
+      <strong>Experiment 3:</strong>
+      Can you predict the next number?
+    </div>
+
+    <h3>Become the prediction machine.</h3>
+
+    <p>
+      The machine is currently holding this number:
+    </p>
+
+    <div id="currentNumber" class="big-number">
+      0.200000
+    </div>
+
+    <p>
+      Using the same mathematical rule,
+      predict what comes next.
+    </p>
+
+    <div class="control">
+
+      <label for="guessSlider">
+        Your prediction
+        <output id="guessOutput">0.500</output>
+      </label>
+
+      <input
+        type="range"
+        id="guessSlider"
+        min="0"
+        max="1"
+        step="0.001"
+        value="0.5">
+
+    </div>
+
+    <div class="button-row">
+
+      <button id="checkGuess" class="primary">
+        Reveal next value
+      </button>
+
+      <button id="nextChallenge">
+        ↺ New challenge
+      </button>
+
+    </div>
+
+    <div id="guessResult" class="result" aria-live="polite">
+      Make your prediction!
+    </div>
+
+  </div>
+
+  <div class="story-text">
+
+    <h3>Here's the secret.</h3>
+
+    <p>
+      The machine never rolls dice.
+      It never chooses a random number.
+    </p>
+
+    <p>
+      Given exactly the same starting value
+      and the same setting, it follows
+      the same mathematical sequence.
+    </p>
+
+    <p>
+      Yet some settings produce chaotic behavior,
+      where tiny differences in starting values
+      can grow dramatically.
+    </p>
+
+    <p class="challenge">
+      Chaos isn't the absence of rules.
+      Sometimes, chaos emerges because
+      of the rules themselves.
+    </p>
+
+  </div>
+
+</section>
+<!-- =====================================
+     CHAPTER 6: CREATE YOUR OWN CHAOS
+===================================== -->
+
+<section id="chapter6" class="chapter">
+
+  <div class="chapter-number">
+    CHAPTER 06 / CREATE YOUR OWN CHAOS
+  </div>
+
+  <h2>The universe is yours.</h2>
+
+  <p class="chapter-subtitle">
+    You've discovered how tiny differences can
+    create dramatically different futures.
+    Now it's your turn to experiment.
+  </p>
+
+  <div class="story-text">
+    <p>
+      Until now, we've chosen the experiments for you.
+    </p>
+
+    <p>
+      But science doesn't end when someone
+      gives you an answer.
+    </p>
+
+    <p>
+      It begins when you ask your own questions.
+    </p>
+
+    <h3>Welcome to your Chaos Playground.</h3>
+
+    <p>
+      Change the rules. Make predictions.
+      Experiment with possibilities.
+    </p>
+
+    <p>
+      <strong>
+        There is no single correct experiment.
+        The discoveries are yours to make.
+      </strong>
+    </p>
+  </div>
+
+  <div class="experiment">
+
+    <div class="instructions">
+      <strong>Your laboratory:</strong>
+      Design a double pendulum, then compare two
+      nearly identical versions of it.
+    </div>
+
+    <div class="canvas-container">
+      <canvas
+        id="sandboxCanvas"
+        width="900"
+        height="600"
+        aria-label="Interactive double pendulum physics sandbox">
+      </canvas>
+    </div>
+
+    <div class="legend">
+      <span>
+        <i class="dot purple"></i> Universe A
+      </span>
+
+      <span>
+        <i class="dot cyan"></i> Universe B
+      </span>
+    </div>
+
+    <div class="sandbox-heading">
+      <h3>Design your universe</h3>
+      <p>
+        Adjust the physical properties of your
+        double pendulum.
+      </p>
+    </div>
+
+    <div class="control-grid">
+
+      <div class="control">
+        <label for="sandboxGravity">
+          Gravity
+          <output id="sandboxGravityOutput">9.81 m/s²</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxGravity"
+          min="1"
+          max="20"
+          step="0.01"
+          value="9.81">
+      </div>
+
+      <div class="control">
+        <label for="sandboxMass1">
+          First bob mass
+          <output id="sandboxMass1Output">1.0 kg</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxMass1"
+          min="0.2"
+          max="5"
+          step="0.1"
+          value="1">
+      </div>
+
+      <div class="control">
+        <label for="sandboxMass2">
+          Second bob mass
+          <output id="sandboxMass2Output">1.0 kg</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxMass2"
+          min="0.2"
+          max="5"
+          step="0.1"
+          value="1">
+      </div>
+
+      <div class="control">
+        <label for="sandboxLength1">
+          First rod length
+          <output id="sandboxLength1Output">1.0 m</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxLength1"
+          min="0.5"
+          max="2"
+          step="0.1"
+          value="1">
+      </div>
+
+      <div class="control">
+        <label for="sandboxLength2">
+          Second rod length
+          <output id="sandboxLength2Output">1.0 m</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxLength2"
+          min="0.5"
+          max="2"
+          step="0.1"
+          value="1">
+      </div>
+
+      <div class="control">
+        <label for="sandboxAngle1">
+          First starting angle
+          <output id="sandboxAngle1Output">120°</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxAngle1"
+          min="-180"
+          max="180"
+          step="1"
+          value="120">
+      </div>
+
+      <div class="control">
+        <label for="sandboxAngle2">
+          Second starting angle
+          <output id="sandboxAngle2Output">100°</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxAngle2"
+          min="-180"
+          max="180"
+          step="1"
+          value="100">
+      </div>
+
+      <div class="control">
+        <label for="sandboxDifference">
+          Initial difference
+          <output id="sandboxDifferenceOutput">0.10°</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxDifference"
+          min="0"
+          max="5"
+          step="0.01"
+          value="0.1">
+      </div>
+
+      <div class="control">
+        <label for="sandboxSpeed">
+          Simulation speed
+          <output id="sandboxSpeedOutput">1.00×</output>
+        </label>
+
+        <input
+          type="range"
+          id="sandboxSpeed"
+          min="0.25"
+          max="3"
+          step="0.25"
+          value="1">
+      </div>
+
+    </div>
+
+    <div class="button-row">
+
+      <button id="sandboxPlay" class="primary" type="button">
+        ▶ Start experiment
+      </button>
+
+      <button id="sandboxReset" type="button">
+        ↺ Reset
+      </button>
+
+      <button id="sandboxRandom" type="button">
+        Surprise me!
+      </button>
+
+      <button id="sandboxTrails" type="button">
+        Hide trails
+      </button>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="sandboxTime">0.0 s</strong>
+        <span>Simulated time</span>
+      </div>
+
+      <div class="stat">
+        <strong id="sandboxDistance">0.000 m</strong>
+        <span>Distance between final bobs</span>
+      </div>
+
+      <div class="stat">
+        <strong id="sandboxStatus">Ready</strong>
+        <span>Experiment status</span>
+      </div>
+
+    </div>
+
+    <div id="sandboxMessage" class="result" aria-live="polite">
+      Your universe is ready. Press Start experiment!
+    </div>
+
+  </div>
+
+  <div class="story-text">
+
+    <h3>Try these experiments</h3>
+
+    <div class="sandbox-challenges">
+
+      <div class="sandbox-challenge">
+        <h4>Experiment 1: Moon Gravity</h4>
+        <p>
+          Set gravity to 1.62 m/s².
+          How does the motion compare with Earth's gravity?
+        </p>
+      </div>
+
+      <div class="sandbox-challenge">
+        <h4>Experiment 2: Unequal Masses</h4>
+        <p>
+          Make one bob much heavier than the other.
+          What changes about the motion?
+        </p>
+      </div>
+
+      <div class="sandbox-challenge">
+        <h4>Experiment 3: Almost Identical</h4>
+        <p>
+          Set the initial difference to 0.01°.
+          Watch how long the trajectories remain close.
+        </p>
+      </div>
+
+      <div class="sandbox-challenge">
+        <h4>Experiment 4: The Unknown Universe</h4>
+        <p>
+          Press Surprise me!
+          Before starting the simulation,
+          predict what might happen.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- FINAL REFLECTION -->
+<section class="ending" id="conclusion">
+
+  <div class="butterfly" aria-hidden="true">🦋</div>
+
+  <div class="chapter-number">
+    THE FINAL DISCOVERY
+  </div>
+
+  <h2>Small beginnings.<br>
+    <span class="ending-accent">Different futures.</span>
+  </h2>
+
+  <div class="ending-story">
+
+    <p>We began with two almost identical universes.</p>
+
+    <p>
+      They followed the same rules.
+      They started in almost the same place.
+    </p>
+
+    <p>And yet, their futures could become wildly different.</p>
+
+    <div class="ending-highlight">
+      <p>
+        Chaos doesn't mean there are no rules.
+      </p>
+      <p>
+        Sometimes, even simple rules can create
+        astonishing complexity.
+      </p>
+    </div>
+
+    <h3>So what have we discovered?</h3>
+
+    <div class="takeaway-grid">
+
+      <div class="takeaway-card">
+        <span class="takeaway-icon">🦋</span>
+        <h4>Small differences matter</h4>
+        <p>
+          In chaotic systems, tiny changes in initial
+          conditions can grow into large differences.
+        </p>
+      </div>
+
+      <div class="takeaway-card">
+        <span class="takeaway-icon">🔮</span>
+        <h4>Prediction has limits</h4>
+        <p>
+          Even when we know the equations,
+          uncertainty in our measurements can
+          limit long-term forecasts.
+        </p>
+      </div>
+
+      <div class="takeaway-card">
+        <span class="takeaway-icon">⚙️</span>
+        <h4>Chaos isn't randomness</h4>
+        <p>
+          A system can follow deterministic rules
+          and still behave chaotically.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="final-thought">
+      <p>
+        The butterfly effect isn't a promise that
+        every tiny action will change the world.
+      </p>
+
+      <p>
+        It's a reminder that in some systems,
+        the future can be extraordinarily sensitive
+        to how things begin.
+      </p>
+    </div>
+
+    <h3>Now it's your turn.</h3>
+
+    <p>
+      Ask questions. Change variables.
+      Challenge your predictions.
+    </p>
+
+    <p>
+      Because sometimes the most interesting
+      discoveries begin with...
+    </p>
+
+    <p class="final-question">
+      "What happens if I change just one thing?"
+    </p>
+
+    <a href="#chapter6" class="start-link">
+      Return to the Chaos Playground ↑
+    </a>
+
+  </div>
+
+</section>
+
+  </main>
+
+  <footer>
+    <p>THE BUTTERFLY EFFECT</p>
+    <small>An original interactive explorable created for Hack Club Explorables.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
